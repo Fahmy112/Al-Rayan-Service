@@ -361,10 +361,11 @@ export default function AddRequest() {
                 />
               )}
               <input
-                type="number" min={0}
+                type="number"
+                min={1}
                 style={{ ...inputStyle, width: 65, fontSize: 15 }}
                 value={row.qty}
-                readOnly
+                onChange={e => updateSpareRow(idx, 'qty', e.target.value)}
                 placeholder="الكمية"
                 max={row.id !== "custom" ? (spares.find(sp => sp._id === row.id)?.quantity || '') : ''}
               />
