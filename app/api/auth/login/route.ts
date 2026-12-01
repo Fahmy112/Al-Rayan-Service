@@ -7,6 +7,7 @@ import {
   SESSION_COOKIE_NAME,
   SESSION_MAX_AGE_SECONDS,
 } from "../../../../lib/auth";
+import { getUsersCollection, normalizeUsername } from "../../../../lib/users";
 
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -31,7 +32,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "أدخل اسم المستخدم وكلمة المرور بشكل صحيح" }, { status: 400 });
   }
 
-  const configuredUsername = process.env.ADMIN_USERNAME;
+  const submittedUsername = username.trim();
+  const configuredUsername = process.env.ADMIN_USERNAME?.trim();
   const passwordHash = process.env.ADMIN_PASSWORD_HASH?.replace(/\\\$/g, "$");
   const secret = getAuthSecret();
 
@@ -42,12 +44,33 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const passwordMatches = await bcrypt.compare(password, passwordHash);
-  if (username !== configuredUsername || !passwordMatches) {
-    return NextResponse.json({ error: "اسم المستخدم أو كلمة المرور غير صحيحة" }, { status: 401 });
+  let role: "manager" | "staff";
+  let authenticatedUsername: string;
+  if (submittedUsername === configuredUsername) {
+    if (!(await bcrypt.compare(password, passwordHash))) {
+      return NextResponse.json({ error: "اسم المستخدم أو كلمة المرور غير صحيحة" }, { status: 401 });
+    }
+    role = "manager";
+    authenticatedUsername = configuredUsername;
+  } else {
+    const users = await getUsersCollection();
+    const user = await users.findOne({
+      usernameKey: normalizeUsername(submittedUsername),
+    });
+
+    if (
+      !user ||
+      !isValidPasswordHash(user.passwordHash) ||
+      !(await bcrypt.compare(password, user.passwordHash))
+    ) {
+      return NextResponse.json({ error: "اسم المستخدم أو كلمة المرور غير صحيحة" }, { status: 401 });
+    }
+
+    role = "staff";
+    authenticatedUsername = user.username;
   }
 
-  const token = await createSessionToken(configuredUsername, secret);
+  const token = await createSessionToken(authenticatedUsername, role, secret);
   const response = NextResponse.json({ success: true });
   response.cookies.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,

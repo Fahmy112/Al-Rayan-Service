@@ -14,7 +14,15 @@ export async function middleware(request: NextRequest) {
 
   const secret = getAuthSecret();
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
-  const username = secret && token ? await verifySessionToken(token, secret) : null;
+  const session = secret && token ? await verifySessionToken(token, secret) : null;
+  const username = session?.username;
+  const isManagerOnlyRoute =
+    pathname === "/accounts" ||
+    pathname.startsWith("/accounts/") ||
+    pathname === "/users" ||
+    pathname.startsWith("/users/") ||
+    pathname === "/api/admin/users" ||
+    pathname.startsWith("/api/admin/users/");
 
   if (isLoginPage) {
     if (username) return NextResponse.redirect(new URL("/", request.url));
@@ -26,7 +34,14 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (username) return NextResponse.next();
+  if (session && isManagerOnlyRoute && session.role !== "manager") {
+    if (isApiRoute) {
+      return NextResponse.json({ error: "ليس لديك صلاحية للوصول إلى هذا القسم" }, { status: 403 });
+    }
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+
+  if (session) return NextResponse.next();
 
   if (isApiRoute) {
     return NextResponse.json(

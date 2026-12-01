@@ -3,6 +3,9 @@ import { jwtVerify, SignJWT } from "jose";
 export const SESSION_COOKIE_NAME = "alrayan_session";
 export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 8;
 
+export type SessionRole = "manager" | "staff";
+export type Session = { username: string; role: SessionRole };
+
 const SESSION_ISSUER = "alrayan-service-center";
 const SESSION_AUDIENCE = "alrayan-dashboard";
 
@@ -20,8 +23,8 @@ export function isValidPasswordHash(hash: string): boolean {
   return cost >= 10 && cost <= 31;
 }
 
-export async function createSessionToken(username: string, secret: Uint8Array) {
-  return new SignJWT({})
+export async function createSessionToken(username: string, role: SessionRole, secret: Uint8Array) {
+  return new SignJWT({ role })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(username)
     .setIssuer(SESSION_ISSUER)
@@ -39,7 +42,14 @@ export async function verifySessionToken(token: string, secret: Uint8Array) {
       audience: SESSION_AUDIENCE,
     });
 
-    return typeof payload.sub === "string" ? payload.sub : null;
+    if (
+      typeof payload.sub !== "string" ||
+      (payload.role !== "manager" && payload.role !== "staff")
+    ) {
+      return null;
+    }
+
+    return { username: payload.sub, role: payload.role } satisfies Session;
   } catch {
     return null;
   }
