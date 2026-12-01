@@ -1,1 +1,147 @@
+.wrapper {
+  width: min(100% - 40px, 820px);
+  box-sizing: border-box;
+  margin: 28px auto;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #e8eef5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 28px #17365e12;
+  direction: rtl;
+  font-family: "Cairo", Arial, sans-serif;
+}
 
+.pageTitle {
+  margin: 0 0 20px;
+  color: #286090;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+  text-align: center;
+}
+
+.searchWrap {
+  margin-bottom: 20px;
+}
+
+.searchInput {
+  display: block;
+  width: min(100%, 480px);
+  min-height: 46px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 10px 14px;
+  border: 1px solid #cbd6e3;
+  border-radius: 10px;
+  outline: none;
+  background: #fbfcfe;
+  color: #286090;
+  font: inherit;
+}
+
+.searchInput:focus {
+  border-color: #328bcf;
+  box-shadow: 0 0 0 3px #328bcf24;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.table th,
+.table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #e9eef4;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  background: #f0f5fb;
+  color: #2b5f8e;
+  font-weight: 700;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.phoneLink {
+  color: #16875a;
+  font-weight: 700;
+  text-decoration: none;
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+.phoneLink:hover {
+  text-decoration: underline;
+}
+
+.status {
+  padding: 20px 10px;
+  color: #53677e;
+  text-align: center;
+}
+
+.empty {
+  color: #a63e47;
+}
+
+@media (max-width: 650px) {
+  .wrapper {
+    width: calc(100% - 24px);
+    margin: 14px auto;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    border: 1px solid #e6edf4;
+    border-radius: 12px;
+    background: #fbfcfe;
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf1f5;
+    text-align: left;
+  }
+
+  .table td:last-child {
+    border-bottom: 0;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    color: #53677e;
+    font-weight: 700;
+    text-align: right;
+  }
+}

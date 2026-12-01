@@ -1,5 +1,12 @@
 .sidebar {
   width: 220px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  flex: 0 0 220px;
+  box-sizing: border-box;
+  overflow-y: auto;
   background: linear-gradient(190deg,#232736 0%,#3f4963 90%);
   color: #fff;
   padding: 0;
@@ -7,6 +14,9 @@
   flex-direction: column;
   box-shadow: 2px 0 14px #19203b22;
   z-index: 3;
+}
+.menu-toggle {
+  display: none;
 }
 .sidebar-header {
   text-align: center;
@@ -62,15 +72,57 @@
   border-bottom: 1.2px solid #445071;
   opacity: .99;
 }
+.sidebar-actions {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
 .sidebar-footer {
   font-size: 13px;
   text-align: center;
-  padding: 12px 0 9px;
+  padding: 12px 10px 9px;
   border-top: 1px solid #29354b;
   opacity: .8;
   background: #1b2030cc;
 }
+.logout-form {
+  width: 100%;
+}
+.logout-button {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #ffffff2b;
+  border-radius: 7px;
+  background: #ffffff0d;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: background .16s;
+}
+.logout-button:hover,
+.logout-button:focus-visible {
+  background: #ffffff20;
+}
 @media (max-width:850px) {
+  .menu-toggle {
+    display: block;
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #328bcf;
+    box-shadow: 0 2px 12px #0003;
+    color: #fff;
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
   .sidebar {
     width: 0 !important;
     min-width: 0 !important;
@@ -88,7 +140,8 @@
   .sidebar.open {
     width: 220px !important;
     min-width: 220px !important;
-    overflow: visible !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
     box-shadow: 0 0 0 100vw #0005;
     pointer-events: auto;
     opacity: 1;
@@ -98,4 +151,10 @@
   .sidebar-link span { display:none; }
   .sidebar.open .sidebar-link span,
   .show-link-name { display:inline !important; }
+}
+@media (max-width:750px) {
+  .sidebar.open .sidebar-header,
+  .sidebar.open .sidebar-footer {
+    display: block !important;
+  }
 }

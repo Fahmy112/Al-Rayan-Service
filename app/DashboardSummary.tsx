@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import React from "react";
+import styles from "./home.module.css";
 
 export default function DashboardSummary() {
   const [summary, setSummary] = useState({ new: 0, inprogress: 0, done: 0, unpaid: 0 });
@@ -32,38 +33,46 @@ export default function DashboardSummary() {
 
   useEffect(() => {
     fetchSummary();
-    const timer = setInterval(fetchSummary, 7000);
-    return () => clearInterval(timer);
   }, []);
 
   return (
     <section>
-      <h2 style={{fontSize: '1.2em'}}>ملخص الحالات</h2>
+      <h2 className={styles.summaryTitle}>ملخص الحالات</h2>
       {error && <div style={{color:'red'}}>خطأ في جلب البيانات: {error}</div>}
-      <div style={{display: 'flex', gap: 20, marginTop: 16, marginBottom: 20}}>
-        <div style={{background: '#eee', borderRadius: 8, padding: 18, width: 140, textAlign: 'center'}}>
-          <div style={{fontWeight: 700}}>الطلبات الجديدة</div>
-          <div style={{color: '#286090', fontSize: 32}}>{summary.new}</div>
+      <div className={styles.summaryCards}>
+        <div className={styles.summaryCard}>
+          <span>الطلبات الجديدة</span>
+          <strong>{summary.new}</strong>
         </div>
-        <div style={{background: '#eee', borderRadius: 8, padding: 18, width: 140, textAlign: 'center', cursor: 'pointer', border: showInprogress ? '2px solid #328bcf' : undefined}}
-          onClick={() => setShowInprogress(v => !v)}>
-          <div style={{fontWeight: 700, color: '#328bcf'}}>تحت الإصلاح</div>
-          <div style={{color: '#286090', fontSize: 32}}>{summary.inprogress}</div>
+        <button
+          type="button"
+          className={`${styles.summaryCard} ${styles.summaryCardButton} ${showInprogress ? styles.summaryCardActive : ""}`}
+          onClick={() => setShowInprogress(v => !v)}
+          aria-pressed={showInprogress}
+        >
+          <span>تحت الإصلاح</span>
+          <strong>{summary.inprogress}</strong>
+        </button>
+        <div className={styles.summaryCard}>
+          <span>تم التسليم</span>
+          <strong>{summary.done}</strong>
         </div>
-        <div style={{background: '#eee', borderRadius: 8, padding: 18, width: 140, textAlign: 'center'}}>
-          <div style={{fontWeight: 700}}>تم التسليم</div>
-          <div style={{color: '#286090', fontSize: 32}}>{summary.done}</div>
-        </div>
-        <div style={{background: '#ffeaea', borderRadius: 8, padding: 18, width: 140, textAlign: 'center', cursor: 'pointer', border: '2px solid #e34a4a'}} onClick={() => setShowUnpaid(u => !u)}>
-          <div style={{fontWeight: 700, color: '#e34a4a'}}>طلبات غير مدفوعة</div>
-          <div style={{color: '#e34a4a', fontSize: 32}}>{summary.unpaid} <span style={{fontSize:22}}>⏳</span></div>
-        </div>
+        <button
+          type="button"
+          className={`${styles.summaryCard} ${styles.summaryCardButton} ${styles.summaryCardUnpaid}`}
+          onClick={() => setShowUnpaid(u => !u)}
+          aria-pressed={showUnpaid}
+        >
+          <span>طلبات غير مدفوعة</span>
+          <strong>{summary.unpaid} <span aria-hidden="true">⏳</span></strong>
+        </button>
       </div>
       {showUnpaid && (
-        <div style={{background:'#fff3f2', border:'1px solid #e34a4a', borderRadius:8, padding:16, marginTop:10}}>
-          <h3 style={{color:'#e34a4a', marginBottom:10}}>الطلبات غير المدفوعة</h3>
+        <div className={styles.detailsPanel} style={{background:'#fff3f2', borderColor:'#e34a4a'}}>
+          <h3 style={{color:'#e34a4a'}}>الطلبات غير المدفوعة</h3>
           {unpaidRequests.length === 0 ? <div>لا يوجد طلبات غير مدفوعة</div> : (
-            <table style={{width:'100%', fontSize:15}}>
+            <div className={styles.detailsTableWrap}>
+            <table className={styles.detailsTable}>
               <thead>
                 <tr>
                   <th>اسم العميل</th>
@@ -87,15 +96,17 @@ export default function DashboardSummary() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </div>
       )}
 
       {showInprogress && (
-        <div style={{background:'#f0f4ff', border:'1px solid #328bcf', borderRadius:8, padding:16, marginTop:10}}>
-          <h3 style={{color:'#328bcf', marginBottom:10}}>الطلبات تحت الإصلاح</h3>
+        <div className={styles.detailsPanel} style={{background:'#f0f4ff', borderColor:'#328bcf'}}>
+          <h3 style={{color:'#328bcf'}}>الطلبات تحت الإصلاح</h3>
           {inprogressRequests.length === 0 ? <div>لا يوجد طلبات تحت الإصلاح</div> : (
-            <table style={{width:'100%', fontSize:15}}>
+            <div className={styles.detailsTableWrap}>
+            <table className={styles.detailsTable}>
               <thead>
                 <tr>
                   <th>اسم العميل</th>
@@ -119,6 +130,7 @@ export default function DashboardSummary() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </div>
       )}

@@ -1,13 +1,11 @@
 "use client";
-import Link from "next/link";
 import DashboardSummary from "./DashboardSummary";
+import styles from "./home.module.css";
 
 export default function Home() {
   return (
-    <div style={{direction: "rtl", fontFamily: "Cairo, Arial", maxWidth: 800, margin: "auto", background: "#fff", padding: 24, borderRadius: 12}}>
-      <h1 style={{color: '#286090'}}> Welcome To AlRayan Auto Service  </h1>
-      <nav style={{marginBottom: 24}}>
-      </nav>
+    <div className={styles.home}>
+      <h1 className={styles.title}>Welcome To AlRayan Auto Service</h1>
       <DashboardSummary />
     </div>
   );

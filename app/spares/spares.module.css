@@ -1,0 +1,271 @@
+.page {
+  width: min(100% - 40px, 1040px);
+  box-sizing: border-box;
+  margin: 28px auto;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #e8eef5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 28px #17365e12;
+  direction: rtl;
+  font-family: "Cairo", Arial, sans-serif;
+}
+
+.title {
+  margin: 0 0 20px;
+  color: #286090;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+  text-align: center;
+}
+
+.searchInput,
+.control {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid #cbd6e3;
+  border-radius: 9px;
+  background: #fff;
+  color: #2c4968;
+  font: inherit;
+}
+
+.searchInput {
+  margin-bottom: 14px;
+  background: #fbfcfe;
+}
+
+.searchInput:focus,
+.control:focus {
+  border-color: #328bcf;
+  outline: 3px solid #328bcf24;
+}
+
+.formFields {
+  display: grid;
+  grid-template-columns: minmax(160px, 2fr) minmax(145px, 1.6fr) repeat(2, minmax(90px, 1fr)) auto;
+  gap: 10px;
+}
+
+.addButton,
+.actionButton {
+  min-height: 42px;
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 9px;
+  background: #287db6;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.addButton:hover,
+.actionButton:hover {
+  transform: translateY(-1px);
+  background: #206a9c;
+}
+
+.saveButton {
+  background: #27853d;
+}
+
+.saveButton:hover {
+  background: #1d6e31;
+}
+
+.cancelButton {
+  background: #778393;
+}
+
+.cancelButton:hover {
+  background: #626d7a;
+}
+
+.deleteButton {
+  background: #c94b4b;
+}
+
+.deleteButton:hover {
+  background: #ae3838;
+}
+
+.message {
+  margin-top: 12px;
+  color: #27853d;
+  font-weight: 700;
+}
+
+.messageError {
+  color: #c94b4b;
+}
+
+.tableWrap {
+  margin-top: 22px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fafd;
+}
+
+.table th,
+.table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e4eaf1;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table th {
+  background: #eaf1fa;
+  color: #2b5f8e;
+  font-weight: 700;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tableControl {
+  width: 100%;
+  max-width: 150px;
+  min-width: 0;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #cbd6e3;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.actions .actionButton {
+  min-height: 38px;
+  padding: 6px 11px;
+  font-size: 14px;
+}
+
+.lowStock {
+  color: #c94b4b;
+  font-weight: 700;
+}
+
+.empty {
+  padding: 20px !important;
+  color: #6a7c91;
+}
+
+@media (max-width: 850px) {
+  .page {
+    width: min(100% - 28px, 720px);
+    margin: 18px auto;
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .formFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .addButton {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .tableWrap {
+    overflow: visible;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid #e4eaf1;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .table td {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    color: #61758b;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .table td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .tableControl {
+    max-width: none;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .page {
+    width: calc(100% - 20px);
+    padding: 14px;
+  }
+
+  .formFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addButton {
+    grid-column: auto;
+  }
+
+  .table tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .table td:last-child {
+    grid-column: auto;
+  }
+}

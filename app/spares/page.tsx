@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import styles from "./spares.module.css";
 
 interface Spare {
   _id: string;
@@ -108,32 +109,38 @@ export default function SparesPage() {
   }
 
   return (
-    <div style={{ direction: "rtl", fontFamily: "Cairo, Arial", maxWidth: 650, margin: "40px auto", background: "#fff", padding: 26, borderRadius: 12, boxShadow: '0 2px 8px #e9eefa66' }}>
-      <h1 style={{ color: "#286090", fontWeight: 900, textAlign: "center", fontSize: 26 }}>مخزون قطع الغيار</h1>
-      <form onSubmit={handleAdd} style={{ display: "flex", flexDirection: "column", gap: 11, margin: "15px 0 22px 0" }}>
-        <input
-          type="text"
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          placeholder="بحث عن قطعة أو قسم..."
-          style={{marginBottom:12, padding:8, borderRadius:7, border:'1px solid #bbc6d3', fontSize:16, width:'100%'}}
-        />
-        <div style={{ display: 'flex', gap: 11 }}>
-          <input style={inputStyle} required value={name} onChange={e=>setName(e.target.value)} placeholder="اسم القطعة" />
-          <select style={{...inputStyle, width:120}} required value={category} onChange={e=>setCategory(e.target.value)}>
+    <div className={styles.page}>
+      <h1 className={styles.title}>مخزون قطع الغيار</h1>
+      <input
+        className={styles.searchInput}
+        type="text"
+        value={search}
+        onChange={e => setSearch(e.target.value)}
+        placeholder="بحث عن قطعة أو قسم..."
+        aria-label="البحث عن قطعة غيار"
+      />
+      <form onSubmit={handleAdd}>
+        <div className={styles.formFields}>
+          <input className={styles.control} required value={name} onChange={e=>setName(e.target.value)} placeholder="اسم القطعة" />
+          <select className={styles.control} required value={category} onChange={e=>setCategory(e.target.value)}>
             <option value="">اختر القسم...</option>
             {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
           </select>
-          <input style={{...inputStyle,width:90}} required type="number" min={0} value={price} onChange={e=>setPrice(e.target.value)} placeholder="السعر" />
-          <input style={{...inputStyle,width:90}} required type="number" min={1} value={quantity} onChange={e=>setQuantity(e.target.value)} placeholder="الكمية" />
-          <button style={btnStyle} type="submit">إضافة</button>
+          <input className={styles.control} required type="number" min={0} value={price} onChange={e=>setPrice(e.target.value)} placeholder="السعر" />
+          <input className={styles.control} required type="number" min={1} value={quantity} onChange={e=>setQuantity(e.target.value)} placeholder="الكمية" />
+          <button className={styles.addButton} type="submit">إضافة</button>
         </div>
-        {message && <div style={{color: message.includes('نجاح')?'#27853d':'#e34a4a', fontWeight:'bold'}}>{message}</div>}
+        {message && (
+          <div className={`${styles.message} ${message.includes('نجاح') ? "" : styles.messageError}`}>
+            {message}
+          </div>
+        )}
       </form>
       {loading ? <div>...يتم التحميل</div> : (
-        <table style={{width:'100%', borderCollapse:'collapse',background:'#f7fafd', fontSize:15, borderRadius:8, overflow:'hidden'}}>
+        <div className={styles.tableWrap}>
+        <table className={styles.table}>
           <thead>
-            <tr style={{background:'#e7ecfa'}}>
+            <tr>
               <th>اسم القطعة</th>
               <th>القسم</th>
               <th>السعر</th>
@@ -147,85 +154,65 @@ export default function SparesPage() {
               if (!q) return true;
               return sp.name.toLowerCase().includes(q) || (sp.category?.toLowerCase().includes(q));
             }).map(sp => (
-              <tr key={sp._id} style={sp.quantity <= 5 ? {background:'#ffeaea', color:'#cc1818', fontWeight:'bold'}:{}}>
-                <td>
+              <tr key={sp._id} style={sp.quantity <= 5 ? {background:'#fff1f1', color:'#b63838', fontWeight:'bold'}:{}}>
+                <td data-label="اسم القطعة">
                   {edit?.id === sp._id
-                    ? <input style={{...inputStyle, width:120, fontWeight:'bold'}} value={editValue.name} onChange={e=>setEditValue(v=>({...v,name:e.target.value}))} />
+                    ? <input className={styles.tableControl} value={editValue.name} onChange={e=>setEditValue(v=>({...v,name:e.target.value}))} />
                     : <span>{sp.name}</span> }
                 </td>
-                <td>
+                <td data-label="القسم">
                   {edit?.id === sp._id
-                    ? <select style={{...inputStyle, width:100}} value={editValue.category} onChange={e=>setEditValue(v=>({...v,category:e.target.value}))}>
+                    ? <select className={styles.tableControl} value={editValue.category} onChange={e=>setEditValue(v=>({...v,category:e.target.value}))}>
                         <option value="">اختر القسم...</option>
                         {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                       </select>
                     : <span>{sp.category || '-'}</span> }
                 </td>
-                <td>
+                <td data-label="السعر">
                   {edit?.id === sp._id
-                    ? <input style={{...inputStyle, width:80, fontWeight:'bold'}} type="number" min={0} value={editValue.price} onChange={e=>setEditValue(v=>({...v,price:e.target.value}))} />
+                    ? <input className={styles.tableControl} type="number" min={0} value={editValue.price} onChange={e=>setEditValue(v=>({...v,price:e.target.value}))} />
                     : <span>{sp.price}</span> }
                 </td>
-                <td>
+                <td data-label="الكمية">
                   {edit?.id === sp._id ? (
                     <input
-                      style={{width:55, border:'1px solid #bbc6d3',textAlign:'center', borderRadius:6, fontWeight:'bold',fontFamily:'inherit'}} 
+                      className={styles.tableControl}
                       value={editValue.quantity}
                       onChange={e=>setEditValue(v=>({...v,quantity:e.target.value}))}
                       type="number" min={0}
                     />
                   ) : (
                     <input
-                      style={{width:55, border:'1px solid #bbc6d3',textAlign:'center', borderRadius:6, fontWeight:'bold',fontFamily:'inherit'}} 
+                      className={styles.tableControl}
                       value={sp.quantity}
                       type="number" min={0}
                       readOnly
                     />
                   )}
-                  {sp.quantity <= 5 && <span style={{marginRight:5,color:'#e34a4a',fontWeight:'bold'}}>(منخفض!)</span>}
+                  {sp.quantity <= 5 && <span className={styles.lowStock}>(منخفض!)</span>}
                 </td>
-                <td>
+                <td data-label="إجراءات">
                   {edit?.id === sp._id ? (
-                    <>
-                      <button style={{...btnStyle,background:'#27853d',marginLeft:6}} onClick={saveEdit} type="button">حفظ</button>
-                      <button style={{...btnStyle,background:'#888'}} onClick={()=>setEdit(null)} type="button">إلغاء</button>
-                    </>
+                    <div className={styles.actions}>
+                      <button className={`${styles.actionButton} ${styles.saveButton}`} onClick={saveEdit} type="button">حفظ</button>
+                      <button className={`${styles.actionButton} ${styles.cancelButton}`} onClick={()=>setEdit(null)} type="button">إلغاء</button>
+                    </div>
                   ) : (
-                    <>
-                      <button style={{...btnStyle,padding:'6px 12px', fontSize:15,marginLeft:5}} onClick={()=>startEdit(sp)} type="button">تعديل</button>
-                      <button style={btnStyle} onClick={()=>handleDelete(sp._id)} type="button">حذف</button>
-                    </>
+                    <div className={styles.actions}>
+                      <button className={styles.actionButton} onClick={()=>startEdit(sp)} type="button">تعديل</button>
+                      <button className={`${styles.actionButton} ${styles.deleteButton}`} onClick={()=>handleDelete(sp._id)} type="button">حذف</button>
+                    </div>
                   )}
                 </td>
               </tr>
             ))}
             {spares.length === 0 && (
-              <tr><td colSpan={4} style={{textAlign:'center', padding:16}}>لا يوجد قطع غيار بالمخزن</td></tr>
+              <tr><td colSpan={5} className={styles.empty}>لا يوجد قطع غيار بالمخزن</td></tr>
             )}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );
 }
-
-const inputStyle: React.CSSProperties = {
-  border: '1px solid #bbc6d3',
-  borderRadius: 6,
-  padding: '8px 11px',
-  fontSize: 16,
-  fontFamily: 'inherit',
-  outline: 'none',
-};
-const btnStyle: React.CSSProperties = {
-  background: '#2784be',
-  color: '#fff',
-  fontWeight: 700,
-  padding: '8px 16px',
-  borderRadius: 8,
-  fontSize: 16,
-  border: 'none',
-  cursor: 'pointer',
-  transition: '.2s',
-  fontFamily: 'inherit',
-};

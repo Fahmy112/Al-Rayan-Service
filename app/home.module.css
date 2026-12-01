@@ -1,0 +1,144 @@
+.home {
+  width: min(100%, 800px);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+  direction: rtl;
+  font-family: "Cairo", Arial, sans-serif;
+}
+
+.title {
+  margin: 0 0 24px;
+  color: #286090;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.summaryTitle {
+  margin: 0 0 14px;
+  color: #263d58;
+  font-size: 19px;
+}
+
+.summaryCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 24px;
+}
+
+.summaryCard {
+  display: flex;
+  min-width: 0;
+  min-height: 104px;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: #f0f3f8;
+  color: #344a63;
+  font: inherit;
+  text-align: center;
+}
+
+.summaryCard strong {
+  color: #286090;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.summaryCardButton {
+  cursor: pointer;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.summaryCardButton:hover,
+.summaryCardButton:focus-visible {
+  transform: translateY(-2px);
+  border-color: #9dc4e2;
+  box-shadow: 0 6px 16px #28609018;
+  outline: none;
+}
+
+.summaryCardActive {
+  border-color: #328bcf;
+  background: #eaf4fc;
+}
+
+.summaryCardUnpaid {
+  border-color: #f2c3c3;
+  background: #fff1f1;
+  color: #b84242;
+}
+
+.summaryCardUnpaid strong {
+  color: #c94b4b;
+}
+
+.detailsPanel {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid;
+  border-radius: 12px;
+}
+
+.detailsPanel h3 {
+  margin: 0 0 12px;
+}
+
+.detailsTableWrap {
+  overflow-x: auto;
+}
+
+.detailsTable {
+  width: 100%;
+  min-width: 650px;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .summaryCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home {
+    padding: 18px 14px;
+    border-radius: 10px;
+  }
+
+  .title {
+    margin-bottom: 18px;
+    font-size: clamp(20px, 6vw, 27px);
+  }
+
+  .summaryCard {
+    min-height: 94px;
+    padding: 14px 9px;
+    font-size: 14px;
+  }
+
+  .summaryCard strong {
+    font-size: 27px;
+  }
+
+  .detailsPanel {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .summaryCards {
+    grid-template-columns: 1fr;
+  }
+}

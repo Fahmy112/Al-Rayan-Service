@@ -1,0 +1,144 @@
+.page {
+  width: min(100% - 40px, 1120px);
+  box-sizing: border-box;
+  margin: 28px auto;
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 28px #17365e12;
+  direction: rtl;
+  font-family: "Cairo", Arial, sans-serif;
+}
+
+.title {
+  margin: 0 0 22px;
+  color: #286090;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+  text-align: center;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 14px;
+  border: 1px solid #e8eef5;
+  border-radius: 13px;
+  background: #f8fafd;
+}
+
+.filterLabel {
+  color: #405671;
+  font-weight: 700;
+}
+
+.control {
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 7px 12px;
+  border: 1px solid #cbd6e3;
+  border-radius: 9px;
+  background: #fff;
+  color: #2c4968;
+  font: inherit;
+}
+
+.control:focus-visible {
+  outline: 3px solid #328bcf40;
+  border-color: #328bcf;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metric {
+  min-width: 0;
+  min-height: 112px;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid #e5edf5;
+  border-radius: 14px;
+  background: #f9fbfd;
+}
+
+.metricLabel {
+  color: #53677e;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.metricValue {
+  color: #286090;
+  font-size: clamp(21px, 2.4vw, 27px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.metricPrimary {
+  border-color: #c8dff1;
+  background: #f0f7fc;
+}
+
+.metricProfit .metricValue {
+  color: #218451;
+}
+
+@media (max-width: 1000px) {
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: min(100% - 28px, 680px);
+    margin: 18px auto;
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .metric {
+    min-height: 100px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page {
+    width: calc(100% - 20px);
+    padding: 14px;
+  }
+
+  .filterBar {
+    align-items: stretch;
+  }
+
+  .filterLabel {
+    width: 100%;
+  }
+
+  .control {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+}

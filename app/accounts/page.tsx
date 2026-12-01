@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import styles from "../requests/requests.module.css";
+import styles from "./accounts.module.css";
 
 const filterOptions = [
   { label: "يومي", value: "day" },
@@ -73,48 +73,42 @@ export default function AccountsPage() {
     });
   }, [requests, filter, date, week]);
 
+  const metrics = [
+    { label: "إجمالي الطلبات", value: totals.total, primary: true },
+    { label: "إجمالي المصنعيات", value: totals.repair },
+    { label: "إجمالي صافي مشتريات رخا", value: totals.netRkha },
+    { label: "إجمالي صافي المشتريات الخارجية", value: totals.netExternal },
+    { label: "مشتريات رخا", value: totals.rkha },
+    { label: "مشتريات خارجية", value: totals.external },
+    { label: "إجمالي مكسب رخا", value: totals.profitRkha, profit: true },
+    { label: "إجمالي مكسب مشتريات خارجية", value: totals.profitExternal, profit: true },
+  ];
+
   return (
-    <div style={{maxWidth:600,margin:"30px auto",background:"#fff",borderRadius:14,padding:24,boxShadow:"0 2px 16px #bbc6dd33",fontFamily:'Cairo, Tahoma, Arial, sans-serif'}}>
-      <h2 style={{color:'#286090',textAlign:'center',marginBottom:18,letterSpacing:0.5,fontWeight:800,fontSize:28}}>💰 الحسابات</h2>
-      <div style={{display:'flex',gap:12,marginBottom:18,justifyContent:'center',alignItems:'center'}}>
-        <span style={{fontWeight:600,color:'#286090',fontSize:16}}>فلترة:</span>
-        <select value={filter} onChange={e => setFilter(e.target.value)} style={{padding:'7px 18px',borderRadius:8,border:'1.5px solid #bbc6d3',fontSize:16,fontWeight:600,color:'#286090',background:'#f0f4ff'}}>
+    <div className={styles.page}>
+      <h1 className={styles.title}>الحسابات</h1>
+      <div className={styles.filterBar}>
+        <span className={styles.filterLabel}>الفترة:</span>
+        <select aria-label="فترة عرض الحسابات" className={styles.control} value={filter} onChange={e => setFilter(e.target.value)}>
           {filterOptions.map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
         </select>
         {filter === "day" && (
-          <input type="date" value={date} onChange={e => setDate(e.target.value)} style={{padding:'7px 18px',borderRadius:8,border:'1.5px solid #bbc6d3',fontSize:16,background:'#f0f4ff'}} />
+          <input aria-label="تاريخ الحسابات" className={styles.control} type="date" value={date} onChange={e => setDate(e.target.value)} />
         )}
         {filter === "week" && (
-          <input type="date" value={week} onChange={e => setWeek(e.target.value)} style={{padding:'7px 18px',borderRadius:8,border:'1.5px solid #bbc6d3',fontSize:16,background:'#f0f4ff'}} />
+          <input aria-label="بداية أسبوع الحسابات" className={styles.control} type="date" value={week} onChange={e => setWeek(e.target.value)} />
         )}
       </div>
-      <div style={{overflowX:'auto'}}>
-        <table style={{width:'100%',borderCollapse:'separate',borderSpacing:0,marginTop:10,background:'#f8fafd',borderRadius:14,overflow:'hidden',boxShadow:'0 1px 6px #bbc6dd22',minWidth:900}}>
-          <thead>
-            <tr style={{background:'#e3f0fa',color:'#286090',fontWeight:'bold',fontSize:18}}>
-              <th style={{padding:'14px 0',border:'1px solid #e0e6f2',minWidth:110}}>إجمالي الطلبات</th>
-              <th style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>إجمالي المصنعيات</th>
-              <th style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>إجمالي صافي مشتريات رخا</th>
-              <th style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>إجمالي صافي المشتريات الخارجية</th>
-              <th style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>مشتريات رخا</th>
-              <th style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>مشتريات خارجية</th>
-              <th style={{padding:'14px 0',border:'1px solid #e0e6f2',background:'#e3f0fa'}}>إجمالي مكسب رخا</th>
-              <th style={{padding:'14px 0',border:'1px solid #e0e6f2',background:'#e3f0fa'}}>إجمالي مكسب مشتريات خارجية</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style={{textAlign:'center',fontWeight:'bold',fontSize:20,color:'#27853d',background:'#fff'}}>
-              <td style={{padding:'14px 0',border:'1px solid #e0e6f2',background:'#f0f4ff',fontWeight:800}}>{totals.total} ج</td>
-              <td style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>{totals.repair} ج</td>
-              <td style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>{totals.netRkha} ج</td>
-              <td style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>{totals.netExternal} ج</td>
-              <td style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>{totals.rkha} ج</td>
-              <td style={{padding:'14px 0',border:'1px solid #e0e6f2'}}>{totals.external} ج</td>
-              <td style={{padding:'14px 0',border:'1px solid #e0e6f2',color:'#0a5',fontWeight:700,background:'#eafbe7'}}>{totals.profitRkha} ج</td>
-              <td style={{padding:'14px 0',border:'1px solid #e0e6f2',color:'#0a5',fontWeight:700,background:'#eafbe7'}}>{totals.profitExternal} ج</td>
-            </tr>
-          </tbody>
-        </table>
+      <div className={styles.metrics}>
+        {metrics.map((metric) => (
+          <article
+            key={metric.label}
+            className={`${styles.metric} ${metric.primary ? styles.metricPrimary : ""} ${metric.profit ? styles.metricProfit : ""}`}
+          >
+            <span className={styles.metricLabel}>{metric.label}</span>
+            <strong className={styles.metricValue}>{metric.value} ج</strong>
+          </article>
+        ))}
       </div>
     </div>
   );

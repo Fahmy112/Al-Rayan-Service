@@ -21,35 +21,17 @@ export default function Sidebar() {
       {/* Always show toggle button on mobile */}
       <button
         type="button"
+        className={styles["menu-toggle"]}
         aria-label={sidebarOpen ? "إغلاق القائمة" : "فتح القائمة"}
+        aria-expanded={sidebarOpen}
+        aria-controls="main-sidebar"
         onClick={() => setSidebarOpen(o => !o)}
-        style={{
-          position: 'fixed',
-          top: 12,
-          right: 12,
-          zIndex: 100,
-          background: '#328bcf',
-          color: '#fff',
-          border: 'none',
-          borderRadius: 8,
-          padding: '10px 18px',
-          fontSize: 28,
-          fontWeight: 'bold',
-          cursor: 'pointer',
-          boxShadow: '0 2px 12px #0003',
-          display: 'block'
-        }}
       >{sidebarOpen ? '×' : '☰'}</button>
       {/* Sidebar overlay for mobile */}
-      <aside className={styles.sidebar + (sidebarOpen ? ' ' + styles.open : '')} style={sidebarOpen ? {
-        position: 'fixed',
-        top: 0,
-        right: 0,
-        height: '100vh',
-        zIndex: 99,
-        boxShadow: '0 0 0 100vw #0005',
-        transition: 'width .2s',
-      } : {}}>
+      <aside
+        id="main-sidebar"
+        className={styles.sidebar + (sidebarOpen ? ' ' + styles.open : '')}
+      >
         <div className={styles['sidebar-header']}>
           <span role="img" aria-label="gear">⚙️&nbsp;</span>
           <span style={{verticalAlign:'middle'}}>   AlRayan Auto Service</span>
@@ -69,7 +51,11 @@ export default function Sidebar() {
             </Link>
           ))}
         </nav>
-        <div style={{flex:1}}></div>
+        <div className={styles['sidebar-actions']}>
+          <form action="/api/auth/logout" method="post" className={styles['logout-form']}>
+            <button type="submit" className={styles['logout-button']}>تسجيل الخروج</button>
+          </form>
+        </div>
         <div className={styles['sidebar-footer']}>
           © {new Date().getFullYear()} AlRayan Service
         </div>

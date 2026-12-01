@@ -1,4 +1,28 @@
+<!-- @format -->
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## تسجيل الدخول
+
+لوحة التحكم وواجهات `/api/*` محمية بحساب إدارة واحد. اضبط المتغيرات التالية في `.env.local` محليًا، وفي إعدادات البيئة الخاصة بالنشر:
+
+- `ADMIN_USERNAME`: اسم مستخدم الإدارة.
+- `ADMIN_PASSWORD_HASH`: بصمة كلمة المرور بصيغة bcrypt؛ لا تضع كلمة المرور نفسها هنا.
+- `AUTH_SECRET`: سر عشوائي لا يقل عن 32 بايتًا لتوقيع جلسات الدخول.
+
+أنشئ بصمة كلمة المرور باستخدام bcryptjs المثبّت بالمشروع:
+
+```bash
+node -e "require('bcryptjs').hash('YourPassword', 12).then(console.log)"
+```
+
+وأنشئ سر الجلسات باستخدام Node.js:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+انسخ القيم الناتجة إلى متغيرات البيئة، ولا تحفظ الأسرار في Git. صلاحية جلسة الدخول 8 ساعات، وتُخزّن في cookie من نوع `HttpOnly` و`SameSite=Strict`. لا توجد صفحة تسجيل مستخدمين؛ الحساب يُدار من إعدادات البيئة.
 
 ## Getting Started
 
