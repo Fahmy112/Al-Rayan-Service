@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
   }
 
   const configuredUsername = process.env.ADMIN_USERNAME;
-  const passwordHash = process.env.ADMIN_PASSWORD_HASH;
+  const passwordHash = process.env.ADMIN_PASSWORD_HASH?.replace(/\\\$/g, "$");
   const secret = getAuthSecret();
 
   if (!configuredUsername || !passwordHash || !isValidPasswordHash(passwordHash) || !secret) {
